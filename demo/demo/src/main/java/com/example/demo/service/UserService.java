@@ -4,6 +4,7 @@ import com.example.demo.entity.User;
 import com.example.demo.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -20,5 +21,11 @@ public class UserService {
     public Optional<User> getUserById(Long id) {
         return userRepository.findById(id);
 
+    }
+    public List<User> getKoikUsers() {
+        return userRepository.findAll();
+    }
+    public void deleteUser(Long id) {
+        userRepository.deleteById(id);
     }
 }
